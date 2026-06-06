@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
 
-  // GitHub Pages serves from /orbis-spatial/ — set base to match
-  base: '/orbisspatial/',
+  // '/' for local dev — '/orbisspatial/' for GitHub Pages production build
+  base: command === 'build' ? '/orbisspatial/' : '/',
 
   build: {
     // Lower chunk size warning to 400kB
@@ -52,4 +52,4 @@ export default defineConfig({
       localsConvention: 'camelCase',
     },
   },
-})
+}))
