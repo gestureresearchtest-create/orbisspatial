@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
 
   // GitHub Pages serves from /orbis-spatial/ — set base to match
-  base: '/orbis-spatial/',
+  base: '/orbisspatial/',
 
   build: {
     // Lower chunk size warning to 400kB
