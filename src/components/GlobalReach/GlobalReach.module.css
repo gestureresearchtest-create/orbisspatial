@@ -1,0 +1,118 @@
+.section { background: var(--white); }
+
+.header { margin-bottom: 60px; }
+
+.headerRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+.title { color: var(--l1); }
+.italic { font-style: italic; color: var(--l2); }
+.sub { color: var(--l2); padding-top: 8px; }
+
+/* Stats */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+  margin-bottom: 64px;
+}
+
+.stat {
+  padding: 44px 32px 44px 0;
+  border-right: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stat:last-child { border-right: none; }
+
+.statNum {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  line-height: 1;
+}
+
+.n      { color: var(--l1); font-size: clamp(3rem, 5.5vw, 7rem); }
+.suffix { color: var(--teal); font-size: 0.45em; }
+
+.statLabel { color: var(--l3); }
+
+/* Regions */
+.regionBlock { margin-bottom: 60px; }
+
+.regionHead {
+  color: var(--l3);
+  margin-bottom: 16px;
+}
+
+.regions { display: flex; flex-direction: column; }
+
+.region {
+  display: grid;
+  grid-template-columns: 36px 240px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-light);
+  transition: background 0.2s;
+}
+
+.region:first-child { border-top: 1px solid var(--line-light); }
+
+.regionNum { color: var(--teal); }
+
+.regionName {
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--l1);
+}
+
+.regionDetail { color: var(--l3); }
+
+/* CTA */
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line-light);
+}
+
+.ctaLeft { display: flex; flex-direction: column; gap: 6px; }
+.ctaText { color: var(--l1); }
+.ctaSub  { color: var(--l3); }
+
+.ctaRight {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .statsRow { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-child(3) { border-right: 1px solid var(--line-light); }
+  .headerRow { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 768px) {
+  .region { grid-template-columns: 32px 1fr; }
+  .regionDetail { display: none; }
+  .cta { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 480px) {
+  .statsRow { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 28px 16px 28px 0; }
+}

@@ -1,0 +1,365 @@
+/* ================================================================
+   360 CAPTURE — Apple Vision Pro Design System 2026
+   Philosophy: Light. Spatial. Immersive. Frosted glass.
+   ================================================================ */
+
+/* Fonts loaded via <link> in index.html — no blocking @import */
+
+:root {
+  /* — Surfaces — */
+  --space:    #04080F;
+  --space-2:  #0C1525;
+  --white:    #FFFFFF;
+  --off:      #F0F3F8;           /* Cool light blue-grey — Vision Pro tray */
+  --glass:    rgba(255,255,255,0.65);
+  --glass-sm: rgba(255,255,255,0.45);
+
+  /* — Accent — */
+  --teal:     #00B4D8;
+  --teal-dim: rgba(0,180,216,0.1);
+  --teal-glow: rgba(0,180,216,0.25);
+  --gold:     #FFAD00;
+  --gold-dim: rgba(255,173,0,0.1);
+  --red:      #FF4C60;
+
+  /* — Text on dark — */
+  --d1: rgba(255,255,255,0.95);
+  --d2: rgba(255,255,255,0.55);
+  --d3: rgba(255,255,255,0.22);
+  --d4: rgba(255,255,255,0.06);
+
+  /* — Text on light — */
+  --l1: #080C14;
+  --l2: #4A5264;
+  --l3: #8A94A6;
+  --l4: #E2E6EE;
+
+  /* — Borders — */
+  --line-light: rgba(0,0,0,0.07);
+  --line-glass: rgba(255,255,255,0.55);
+  --line-dark:  rgba(255,255,255,0.07);
+
+  /* — Fonts — */
+  --f-sans:    'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-display: 'Raleway', sans-serif;
+
+  /* — Motion — */
+  --ease:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* — Shadows — */
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.06), 0 0 0 1px rgba(255,255,255,0.7) inset;
+  --shadow-md:  0 8px 32px rgba(0,0,0,0.08), 0 0 0 1px rgba(255,255,255,0.6) inset;
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.55) inset;
+  --shadow-lift: 0 32px 80px rgba(0,0,0,0.14), 0 0 0 1px rgba(255,255,255,0.5) inset;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--f-sans);
+  font-size: 16px;
+  /* Soft Vision Pro ambient background */
+  background: var(--off);
+  color: var(--l1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img   { max-width: 100%; height: auto; display: block; }
+a     { color: inherit; text-decoration: none; }
+button { font-family: var(--f-sans); cursor: pointer; border: none; background: none; }
+ul, ol { list-style: none; }
+
+/* ================================================================
+   TYPE SCALE
+   ================================================================ */
+.t-hero  { font-family: var(--f-display); font-size: clamp(2.5rem, 5.2vw, 6.2rem); font-weight: 250; line-height: 1.05; letter-spacing: -0.02em; }
+.t-xl    { font-family: var(--f-display); font-size: clamp(2.4rem, 4.5vw, 5.5rem); font-weight: 250; line-height: 1.04; letter-spacing: -0.02em; }
+.t-lg    { font-family: var(--f-display); font-size: clamp(1.8rem, 3vw, 3.5rem);   font-weight: 300; line-height: 1.1;  letter-spacing: -0.015em; }
+.t-md    { font-family: var(--f-sans);    font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 500; line-height: 1.3; }
+.t-stat  { font-family: var(--f-display); font-size: clamp(3rem, 6vw, 7.5rem);    font-weight: 250; line-height: 0.9;  letter-spacing: -0.02em; }
+.t-body-lg { font-size: clamp(1rem, 1.2vw, 1.125rem); font-weight: 400; line-height: 1.75; }
+.t-body    { font-size: 0.9375rem; font-weight: 400; line-height: 1.7; }
+.t-body-sm { font-size: 0.8125rem; font-weight: 400; line-height: 1.65; }
+.t-label {
+  font-family: var(--f-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.italic { font-style: italic; }
+
+/* ================================================================
+   LAYOUT
+   ================================================================ */
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* Glassmorphism section card */
+.section {
+  padding: 112px 0;
+  background: var(--glass);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-top: 1px solid var(--line-glass);
+  border-bottom: 1px solid var(--line-glass);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  z-index: 1;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
+}
+
+.section-off {
+  padding: 112px 0;
+  background: var(--off);
+  border-top: 1px solid var(--line-light);
+}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+  text-decoration: none;
+  padding: 13px 28px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  border-radius: 100px;
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: var(--space);
+  border-color: var(--teal);
+  font-weight: 700;
+  box-shadow: 0 0 24px rgba(0,200,232,0.3);
+}
+.btn-teal:hover {
+  background: #00E5FF;
+  border-color: #00E5FF;
+  box-shadow: 0 0 40px rgba(0,200,232,0.5);
+  transform: translateY(-1px);
+}
+
+.btn-white {
+  background: rgba(255,255,255,0.9);
+  color: var(--space);
+  border-color: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+}
+.btn-white:hover {
+  background: white;
+  transform: translateY(-1px);
+}
+
+.btn-ghost-d {
+  background: rgba(255,255,255,0.08);
+  color: var(--d1);
+  border-color: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+}
+.btn-ghost-d:hover {
+  border-color: rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-dark {
+  background: var(--l1);
+  color: var(--white);
+  border-color: var(--l1);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.btn-dark:hover {
+  background: #1E2840;
+  border-color: #1E2840;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+
+.btn-ghost-l {
+  background: rgba(255,255,255,0.6);
+  color: var(--l2);
+  border-color: rgba(0,0,0,0.1);
+  backdrop-filter: blur(12px);
+}
+.btn-ghost-l:hover {
+  border-color: var(--l1);
+  color: var(--l1);
+  background: rgba(255,255,255,0.85);
+}
+
+/* Light ghost — used in ContactCTA success state */
+.btn-ghost {
+  background: rgba(0,180,216,0.08);
+  color: var(--teal);
+  border-color: rgba(0,180,216,0.25);
+}
+.btn-ghost:hover {
+  background: rgba(0,180,216,0.14);
+  border-color: rgba(0,180,216,0.5);
+}
+
+/* ── Holographic / iridescent button ── */
+.btn-holo {
+  position: relative;
+  background: linear-gradient(90deg, #00B4D8, #8B5CF6, #EC4899, #F97316, #00B4D8);
+  background-size: 300% 100%;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 0 28px rgba(139,92,246,0.35), 0 0 8px rgba(0,180,216,0.3);
+  animation: holoShift 4s linear infinite;
+}
+.btn-holo:hover {
+  animation-duration: 1.5s;
+  box-shadow: 0 0 48px rgba(139,92,246,0.55), 0 0 20px rgba(0,180,216,0.45);
+  transform: translateY(-2px) scale(1.02);
+}
+@keyframes holoShift {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* ================================================================
+   SHARED SECTION HEADER
+   ================================================================ */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--l3);
+  margin-bottom: 18px;
+  font-family: monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: linear-gradient(to right, var(--teal), transparent);
+  flex-shrink: 0;
+}
+
+.section-label-dark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--d3);
+  margin-bottom: 18px;
+  font-family: monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.section-label-dark::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: linear-gradient(to right, var(--teal), transparent);
+  flex-shrink: 0;
+}
+
+/* ================================================================
+   GLASS CARD UTILITY
+   ================================================================ */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.65);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ================================================================
+   SCROLLBAR
+   ================================================================ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--off); }
+::-webkit-scrollbar-thumb { background: #00B4D8; border-radius: 3px; }
+
+/* ================================================================
+   SELECTION
+   ================================================================ */
+::selection { background: var(--teal); color: var(--space); }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 1024px) {
+  .container { padding: 0 32px; }
+  .section, .section-off { padding: 80px 0; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 24px; }
+  .section, .section-off { padding: 64px 0; }
+  /* Reduce backdrop-filter blur cost on mobile GPUs */
+  .section {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  /* Disable content-visibility on mobile — avoids scroll jump bugs */
+  .section {
+    content-visibility: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .section, .section-off { padding: 52px 0; }
+  .section {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  /* Larger tap targets */
+  .btn { padding: 14px 24px; min-height: 48px; }
+  /* Scale down type */
+  .t-hero { font-size: clamp(2rem, 10vw, 3rem); }
+  .t-lg   { font-size: clamp(1.5rem, 7vw, 2rem); }
+}
+
+/* Disable hover effects on touch devices */
+@media (hover: none) {
+  .btn:hover { transform: none; }
+  .glass-card:hover { transform: none; }
+}
+
+/* Smooth touch scrolling */
+html {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion — respect OS setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

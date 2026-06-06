@@ -1,0 +1,188 @@
+.section {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating geometric shapes */
+.geomShape1, .geomShape2, .geomShape3 {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+.geomShape1 {
+  width: 400px;
+  height: 400px;
+  background: var(--teal);
+  top: -100px;
+  right: -100px;
+  animation: float1 12s ease-in-out infinite;
+}
+
+.geomShape2 {
+  width: 300px;
+  height: 300px;
+  background: var(--gold);
+  bottom: -80px;
+  left: -80px;
+  animation: float2 15s ease-in-out infinite;
+}
+
+.geomShape3 {
+  width: 200px;
+  height: 200px;
+  background: var(--teal);
+  top: 40%;
+  left: 40%;
+  animation: float1 10s ease-in-out infinite reverse;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, 20px) scale(1.05); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-20px, 30px) scale(1.03); }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Card wrapper — perspective for 3D flip */
+.cardWrap {
+  perspective: 1200px;
+  height: 260px;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* Front & Back base */
+.cardFront, .cardBack {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Front */
+.cardFront {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid;
+  box-shadow: var(--shadow);
+}
+
+.deviceIcon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.deviceName {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.deviceLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.flipHint {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Back */
+.cardBack {
+  background: var(--teal);
+  color: #fff;
+  transform: rotateY(180deg);
+  justify-content: center;
+  gap: 12px;
+}
+
+.deviceNameBack {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+}
+
+.deviceDesc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* On mobile: disable 3D flip, show both sides stacked */
+  .cardWrap {
+    perspective: none;
+    height: auto;
+  }
+
+  .cardInner {
+    transform: none !important;
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .cardFront {
+    position: relative;
+    inset: auto;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    border-bottom: none;
+  }
+
+  .cardBack {
+    position: relative;
+    inset: auto;
+    transform: none;
+    backface-visibility: visible;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    padding: 16px 28px 24px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .deviceNameBack {
+    display: none;
+  }
+
+  .flipHint {
+    display: none;
+  }
+}

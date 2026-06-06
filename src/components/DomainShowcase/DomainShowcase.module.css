@@ -1,0 +1,343 @@
+/* ============================================================
+   DOMAIN SHOWCASE — Full-screen hero with frosted glass overlay
+   Apple Vision Pro aesthetic
+   ============================================================ */
+
+.section {
+  position: relative;
+  width: 100%;
+  height: 75vh;
+  min-height: 600px;
+  max-height: 860px;
+  overflow: hidden;
+  background: #000;
+  touch-action: pan-y;
+}
+
+/* ── Background image ── */
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Cinematic vignette — darkens edges */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.55) 100%);
+}
+
+/* Heavy bottom gradient for text area */
+.bottomGrad {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 75%;
+  background: linear-gradient(
+    to top,
+    rgba(4, 8, 20, 0.92) 0%,
+    rgba(4, 8, 20, 0.6) 40%,
+    transparent 100%
+  );
+}
+
+/* Left side fade */
+.sideGrad {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 55%;
+  background: linear-gradient(to right, rgba(4,8,20,0.5) 0%, transparent 100%);
+}
+
+/* Subtle scan grid — signals this is a captured/processed space */
+.scanGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+}
+
+/* HUD corners — frame each captured space */
+.corner {
+  position: absolute;
+  width: 22px; height: 22px;
+  z-index: 10; pointer-events: none;
+}
+.corner::before, .corner::after {
+  content: ''; position: absolute;
+  background: var(--cc, #00B4D8); opacity: 0.7;
+}
+.corner::before { width: 100%; height: 1.5px; top: 0; left: 0; }
+.corner::after  { width: 1.5px; height: 100%; top: 0; left: 0; }
+.tl { top: 80px;  left: 32px; }
+.tr { top: 80px;  right: 32px;  transform: scaleX(-1); }
+.bl { bottom: 70px; left: 32px;  transform: scaleY(-1); }
+.br { bottom: 70px; right: 32px; transform: scale(-1,-1); }
+
+
+
+/* ── Stage — content area ── */
+.stage {
+  position: absolute;
+  inset: 0;
+  bottom: 80px;
+  /* Only need navbar clearance now HUD bar is removed */
+  padding: 80px 0 52px 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+/* ── Frosted glass content panel ── */
+.glassPanel {
+  width: 100%;
+  max-width: 680px;
+  max-height: calc(75vh - 220px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  margin-left: 56px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: none;
+}
+.glassPanel::-webkit-scrollbar { display: none; }
+
+/* Eyebrow */
+.eyebrow {
+  font-family: monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Apple-style headline ── */
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 3.8vw, 4.2rem);
+  font-weight: 200;
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.7), 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.hLine { display: block; }
+
+/* Body */
+.body {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  max-width: 480px;
+  text-shadow: 0 1px 12px rgba(0,0,0,0.8);
+}
+
+/* Stats row */
+.statsRow {
+  display: flex;
+  gap: 0;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 20px 0 0;
+  margin-right: 20px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.statItem:last-child {
+  border-right: none;
+  margin-right: 0;
+}
+
+.statN {
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.statL {
+  font-family: monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Client line */
+.clientLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clientDot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.clientName {
+  font-family: monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+}
+
+/* ── Navigation bar ── */
+.navBar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 10;
+  height: 80px;
+  background: rgba(6, 10, 28, 0.88);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.arrowBtn {
+  width: 56px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background 0.2s;
+  font-size: 1.1rem;
+}
+
+.arrowBtn:last-of-type {
+  border-right: none;
+  border-left: 1px solid rgba(255,255,255,0.1);
+}
+
+.arrowBtn:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.tabs {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: 1;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  position: relative;
+  overflow: hidden;
+  padding: 14px 8px;
+  transition: color 0.25s, background 0.25s;
+}
+
+.tab:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
+.tabActive { color: var(--tc) !important; }
+
+.tabIcon { transition: color 0.25s; flex-shrink: 0; }
+
+.tabLabel {
+  font-family: monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabBar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  box-shadow: 0 2px 12px currentColor;
+}
+
+/* Progress bar */
+.progress {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  opacity: 0.75;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .glassPanel { max-width: 560px; }
+  .headline { font-size: clamp(2rem, 5vw, 3.5rem); }
+}
+
+@media (max-width: 768px) {
+  .hudTop { padding: 20px 20px; }
+  .stage { padding: 0 0 36px 0; }
+  .glassPanel { margin-left: 16px; margin-right: 16px; padding: 24px; }
+  .headline { font-size: clamp(1.8rem, 6vw, 3rem); }
+  /* On mobile: hide full label, show short abbreviation */
+  .tabLabel { display: none; }
+  .tabLabelShort { display: block; }
+  .tab { min-width: 52px; }
+}
+
+/* Desktop: always show full label, hide short */
+.tabLabelShort { display: none; }

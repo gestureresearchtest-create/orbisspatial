@@ -1,0 +1,38 @@
+.wrap {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+  padding: 18px 0;
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.item {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 200;
+  color: var(--ink);
+  white-space: nowrap;
+  padding: 0 24px;
+  letter-spacing: 0.02em;
+}
+
+.dot {
+  font-size: 0.5rem;
+  color: var(--teal);
+  padding: 0 4px;
+  flex-shrink: 0;
+}

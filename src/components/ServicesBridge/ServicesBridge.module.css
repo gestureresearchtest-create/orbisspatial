@@ -1,0 +1,194 @@
+/*
+  ServicesBridge — 5 full-detail cards straddling the Hero / Services boundary.
+  margin-top pulls cards UP into Hero; margin-bottom pushes them DOWN into Services.
+*/
+
+.bridge {
+  position: relative;
+  z-index: 30;
+  margin-top: -140px;   /* pulls cards UP into Hero — keep this */
+  margin-bottom: 0;     /* old Services section gone — no more downward push */
+
+  /* Constrain to same width as original Services grid */
+  max-width: 1400px;
+  width: calc(100% - 120px);
+  margin-left: auto;
+  margin-right: auto;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+/* ── Single card ── */
+.card {
+  position: relative;
+  /* overflow: visible lets the iconPin overflow the top edge */
+  overflow: visible;
+  background: rgba(6, 10, 24, 0.72);
+  backdrop-filter: blur(40px) saturate(160%) brightness(0.9);
+  -webkit-backdrop-filter: blur(40px) saturate(160%) brightness(0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  /* Extra top padding accommodates the icon pin (22px overhang + 22px room) */
+  padding: 52px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  background: rgba(6, 10, 24, 0.82);
+  box-shadow:
+    0 20px 56px rgba(0, 0, 0, 0.4),
+    0 0 32px color-mix(in srgb, var(--s-color) 20%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Per-service gradient top bar — border-radius on top so it clips without overflow:hidden */
+.topBar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--s-grad);
+  box-shadow: 0 0 14px var(--s-color);
+  border-radius: 20px 20px 0 0;
+}
+
+/* ── Icon pin — centred on the top card edge, half inside / half outside ── */
+.iconPin {
+  position: absolute;
+  /* -22px = half of 44px height */
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  /* Same dark glass as card but slightly more opaque so it reads as a raised badge */
+  background: rgba(8, 12, 28, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--s-color);
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--s-color) 45%, transparent),
+    0 4px 16px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: box-shadow 0.3s ease;
+}
+.card:hover .iconPin {
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--s-color) 65%, transparent),
+    0 6px 20px rgba(0, 0, 0, 0.55);
+}
+
+.num {
+  font-family: monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.2);
+  text-align: right;
+  align-self: flex-end;
+  line-height: 1;
+}
+
+.title {
+  font-family: var(--f-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-family: monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Lighten the service colour with white so it reads on dark glass */
+  color: color-mix(in srgb, var(--s-color) 70%, #ffffff);
+  margin: 0;
+}
+
+.body {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.7;
+  margin: 0;
+  flex: 1;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: auto;
+}
+
+.tag {
+  font-family: monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Lightened colour so tag text is readable on dark glass */
+  color: color-mix(in srgb, var(--s-color) 75%, #ffffff);
+  background: color-mix(in srgb, var(--s-color) 16%, rgba(255,255,255,0.04));
+  border: 1px solid color-mix(in srgb, var(--s-color) 40%, transparent);
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1280px) {
+  .bridge {
+    grid-template-columns: repeat(3, 1fr);
+    width: calc(100% - 80px);
+  }
+}
+@media (max-width: 900px) {
+  .bridge {
+    grid-template-columns: repeat(2, 1fr);
+    width: calc(100% - 56px);
+    margin-top: -100px;
+    margin-bottom: -100px;
+  }
+}
+@media (max-width: 600px) {
+  .bridge {
+    grid-template-columns: 1fr 1fr;
+    width: calc(100% - 32px);
+    gap: 10px;
+    margin-top: -60px;
+    margin-bottom: -60px;
+  }
+  /* Reduce backdrop-filter cost on small screens */
+  .card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 48px 16px 20px;
+  }
+}
+@media (max-width: 380px) {
+  .bridge {
+    grid-template-columns: 1fr;
+    margin-top: -40px;
+    margin-bottom: -40px;
+  }
+}
+

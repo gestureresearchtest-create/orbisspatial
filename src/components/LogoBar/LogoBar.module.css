@@ -1,0 +1,96 @@
+.section {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.logoItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 12px 36px;
+  border-right: 1px solid var(--border);
+  transition: var(--transition);
+  cursor: default;
+}
+
+.logoItem:last-child {
+  border-right: none;
+}
+
+.logoItem:hover .logoName {
+  color: var(--teal);
+}
+
+.logoName {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: -0.02em;
+  transition: color var(--transition);
+  line-height: 1;
+}
+
+.logoIndustry {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--border);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.logoItem:hover .logoIndustry {
+  color: var(--teal-light);
+}
+
+@media (max-width: 768px) {
+  .logos {
+    gap: 0;
+  }
+
+  .logoItem {
+    padding: 10px 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    width: 50%;
+  }
+
+  .logoItem:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .logoItem {
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+  }
+  .logoItem:last-child {
+    border-bottom: none;
+  }
+}

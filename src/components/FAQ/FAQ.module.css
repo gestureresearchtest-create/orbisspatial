@@ -1,0 +1,187 @@
+/* FAQ — 2×4 expandable card grid
+   Each card is visually distinct with its own accent colour   */
+
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Section header — 2 col ── */
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.title {
+  color: var(--l1);
+  line-height: 1.1;
+  margin: 6px 0 0;
+}
+
+@keyframes holoShift {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 300% 50%; }
+}
+.titleItalic {
+  font-style: italic;
+  background: linear-gradient(90deg, #00B4D8, #8B5CF6, #EC4899, #F97316, #00B4D8);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holoShift 5s linear infinite;
+}
+
+.headerRight {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+  padding-bottom: 4px;
+}
+
+.sub { color: var(--l2); line-height: 1.7; }
+
+/* ── 2-col card grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0 24px 22px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,1);
+}
+
+.cardOpen {
+  border-color: color-mix(in srgb, var(--fc) 35%, transparent) !important;
+  box-shadow: 0 8px 32px color-mix(in srgb, var(--fc) 12%, transparent),
+              inset 0 1px 0 rgba(255,255,255,1) !important;
+}
+
+/* Coloured top bar */
+.cardBar {
+  height: 3px;
+  background: var(--fc, #00B4D8);
+  margin: 0 -24px 20px;
+  opacity: 0.8;
+}
+
+/* Card header row: tag + toggle btn */
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cardTag {
+  font-family: monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fc, #00B4D8);
+  background: color-mix(in srgb, var(--fc) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fc) 25%, transparent);
+  padding: 3px 10px;
+  border-radius: 100px;
+}
+
+.cardToggle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--fc) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fc) 20%, transparent);
+  color: var(--fc, #00B4D8);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.cardToggle:hover {
+  background: color-mix(in srgb, var(--fc) 18%, transparent);
+  transform: scale(1.1);
+}
+
+/* Giant faded number — graphic bg */
+.bgNum {
+  position: absolute;
+  bottom: -12px;
+  right: 16px;
+  font-family: var(--f-display);
+  font-size: 6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--fc, #00B4D8);
+  opacity: 0.055;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+}
+
+/* Question text */
+.question {
+  font-family: var(--f-sans);
+  font-size: 0.9375rem;
+  font-weight: 620;
+  color: var(--l1);
+  line-height: 1.45;
+  margin: 0;
+  max-width: 90%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Answer */
+.answerWrap { overflow: hidden; }
+
+.answerInner {
+  padding-top: 14px;
+}
+
+.answerRule {
+  height: 1px;
+  background: color-mix(in srgb, var(--fc) 20%, rgba(0,0,0,0.06));
+  margin-bottom: 12px;
+}
+
+.answer {
+  font-family: var(--f-sans);
+  font-size: 0.8125rem;
+  color: var(--l2);
+  line-height: 1.75;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .header { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 640px) {
+  .bgNum { font-size: 4.5rem; }
+}

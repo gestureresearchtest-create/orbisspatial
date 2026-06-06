@@ -1,0 +1,263 @@
+/* ================================================================
+   NAVBAR — Single frosted glass pill, logo mark inline on left
+   ================================================================ */
+
+.pill {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: calc(100% - 48px);
+  max-width: 1240px;
+
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 16px 0 12px;
+  height: 60px;
+
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(40px) saturate(1.6);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 100px;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.07),
+    0 1px 0 rgba(255,255,255,0.9) inset;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.pill.scrolled {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1), 0 1px 0 rgba(255,255,255,0.9) inset;
+}
+
+/* ── Logo: mark + wordmark, no background ─────────────────── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding: 4px 4px 4px 2px;
+  transition: opacity 0.25s;
+}
+.logo:hover { opacity: 0.8; }
+
+.orbImg {
+  height: 52px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brandName {
+  font-family: var(--f-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #080C14;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.logoStack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brandTag {
+  font-family: monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(8,12,20,0.45);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* ── Divider ───────────────────────────────────────────────── */
+.divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(0,0,0,0.1);
+  margin: 0 14px;
+  flex-shrink: 0;
+}
+
+/* ── Links ─────────────────────────────────────────────────── */
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  flex: 1;
+}
+
+.link {
+  font-family: var(--f-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #080C14;
+  padding: 8px 13px;
+  transition: color 0.25s, background 0.2s;
+  text-decoration: none;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.link:hover {
+  color: var(--teal);
+  background: rgba(0,200,232,0.07);
+}
+
+/* ── Right ─────────────────────────────────────────────────── */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cta {
+  font-size: 0.78rem;
+  padding: 9px 20px;
+  font-weight: 600;
+}
+
+.burger {
+  display: none;
+  color: #080C14;
+  padding: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.burger:hover { color: var(--teal); }
+
+/* ── Mobile drawer ─────────────────────────────────────────── */
+.drawer {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 99;
+  background: rgba(240, 243, 248, 0.96);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-bottom: 1px solid rgba(255,255,255,0.7);
+  padding: 88px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+}
+
+.drawerLink {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: #080C14;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.drawerLink:hover { color: var(--teal); }
+.drawerCta { margin-top: 16px; text-align: center; justify-content: center; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+/* Tablet: hide links, show burger — still pill shape */
+@media (max-width: 1024px) {
+  .links  { display: none; }
+  .cta    { display: none !important; }  /* force-hide — btn-holo global class can't override */
+  .burger { display: flex; }
+  .pill   { top: 12px; width: calc(100% - 32px); }
+  .brandName { display: none; }
+  .divider   { display: none; }
+}
+
+/* Mobile: drop the floating pill — become a proper fixed top bar */
+@media (max-width: 768px) {
+  .cta { display: none !important; }  /* belt-and-suspenders for mobile */
+
+  .pill {
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: none;          /* remove translateX(-50%) */
+    width: 100%;
+    max-width: none;
+    border-radius: 0;         /* flat bar, not pill */
+    height: 56px;
+    padding: 0 16px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+
+  /* Fully opaque once scrolled — no bleed-through on dark hero */
+  .pill.scrolled {
+    background: rgba(255,255,255,0.98);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.12);
+  }
+
+  .orbImg {
+    height: 40px;
+  }
+
+  /* Burger: 44×44 min tap target (Apple HIG) */
+  .burger {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+  .burger:hover,
+  .burger:active {
+    background: rgba(0,0,0,0.06);
+    color: var(--teal);
+  }
+
+  /* Drawer: starts right below the 56px navbar — no overlap */
+  .drawer {
+    top: 56px;
+    padding: 16px 20px 28px;
+    background: rgba(248,250,254,0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(0,0,0,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .drawerLink {
+    font-size: 1rem;
+    padding: 15px 4px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .drawerCta {
+    margin-top: 12px;
+    padding: 14px;
+    font-size: 0.875rem;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pill {
+    height: 52px;
+    padding: 0 12px;
+  }
+  .orbImg { height: 36px; }
+}
