@@ -46,8 +46,9 @@
 .logo:hover { opacity: 0.8; }
 
 .orbImg {
-  height: 52px;
+  height: 46px;
   width: auto;
+  max-width: none;
   display: block;
   object-fit: contain;
 }

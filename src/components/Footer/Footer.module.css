@@ -44,8 +44,8 @@
   width: auto;
   display: block;
   object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: 0.8;
+  /* SVG has white text already — no filter needed */
+  opacity: 0.9;
 }
 
 .tagline {
