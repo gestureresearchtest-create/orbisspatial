@@ -1,4 +1,4 @@
-/* TourDemo — Light glass, 2-col layout matching About Us
+﻿/* TourDemo — Light glass, 2-col layout matching About Us
    LEFT: sticky heading + domain pills
    RIGHT: dark 360° viewer card                             */
 
@@ -154,7 +154,7 @@
   border: 1px solid;
   border-radius: 100px;
   font-family: monospace;
-  font-size: 0.62rem;
+  font-size: 0.80rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   z-index: 2;
@@ -166,7 +166,7 @@
   flex-shrink: 0;
   opacity: 0.6;
 }
-.coverBadgeDesc { color: rgba(255,255,255,0.45); font-size: 0.56rem; }
+.coverBadgeDesc { color: rgba(255,255,255,0.45); font-size: 0.76rem; }
 
 /* Counter — top right */
 .coverCounter {
@@ -238,14 +238,14 @@
 
 .launchLabel {
   font-family: monospace;
-  font-size: 0.62rem;
+  font-size: 0.80rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(255,255,255,0.85);
 }
 .launchSub {
   font-family: monospace;
-  font-size: 0.56rem;
+  font-size: 0.76rem;
   letter-spacing: 0.08em;
   color: rgba(255,255,255,0.35);
 }
@@ -309,7 +309,7 @@
 }
 .switchLabel {
   font-family: monospace;
-  font-size: 0.62rem;
+  font-size: 0.80rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
@@ -343,7 +343,7 @@
   align-items: center;
   gap: 6px;
   font-family: monospace;
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   letter-spacing: 0.1em;
   color: rgba(255,255,255,0.35);
 }

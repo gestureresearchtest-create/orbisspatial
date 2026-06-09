@@ -1,4 +1,4 @@
-/* FAQ — 2×4 expandable card grid
+﻿/* FAQ — 2×4 expandable card grid
    Each card is visually distinct with its own accent colour   */
 
 .section {
@@ -95,7 +95,7 @@
 
 .cardTag {
   font-family: monospace;
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;

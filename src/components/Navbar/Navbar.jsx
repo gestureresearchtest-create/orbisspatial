@@ -35,9 +35,9 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Full Orbis logo — planet ring mark + ORBIS wordmark in one SVG */}
+        {/* Studio360 logo — viewfinder mark + wordmark */}
         <a href="#hero" className={styles.logo} onClick={e => go(e, '#hero')}>
-          <img src="/images/orbis_logo_light.svg" alt="Orbis" className={styles.orbImg} />
+          <img src="/images/studio360_logo_dark.svg" alt="Studio360" className={styles.orbImg} />
         </a>
 
         <span className={styles.divider} />

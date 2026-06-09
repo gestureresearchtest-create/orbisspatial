@@ -43,8 +43,8 @@ export default function Footer() {
           {/* Brand column */}
           <div className={styles.brand}>
             <img
-              src="/images/orbis_logo_light.svg"
-              alt="Orbis by Gesture Research"
+              src="/images/studio360_logo_light.svg"
+              alt="Studio360 by Gesture Research"
               className={styles.logoMark}
             />
             <p className={styles.tagline}>
@@ -98,7 +98,7 @@ export default function Footer() {
         {/* ── Bottom bar ── */}
         <div className={styles.bottom}>
           <p className={styles.copy}>
-            © {year} Orbis · Gesture Research Pvt. Ltd. All rights reserved.
+            © {year} Studio 360° · Gesture Research Pvt. Ltd. All rights reserved.
           </p>
           <p className={styles.note}>
             India · UAE · International

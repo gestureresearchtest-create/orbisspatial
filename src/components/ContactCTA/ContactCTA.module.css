@@ -1,4 +1,4 @@
-/* ContactCTA — Light glass surface matching rest of site */
+﻿/* ContactCTA — Light glass surface matching rest of site */
 
 .section {
   position: relative;
@@ -123,7 +123,7 @@
 
 .stepNum {
   font-family: monospace;
-  font-size: 0.56rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--teal);
@@ -179,7 +179,7 @@
 
 .contactType {
   font-family: monospace;
-  font-size: 0.56rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;

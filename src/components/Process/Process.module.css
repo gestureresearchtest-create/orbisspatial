@@ -1,4 +1,4 @@
-/* Process — Graphic workflow track
+﻿/* Process — Graphic workflow track
    Light glass surface · Icon circles · Animated connector line */
 
 .section {
@@ -178,7 +178,7 @@
 /* Day badge */
 .dayBadge {
   font-family: monospace;
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;

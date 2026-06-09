@@ -10,7 +10,8 @@
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <circle cx="55" cy="52" r="30" stroke="url(#g1)" stroke-width="2" filter="url(#glow)"/>
-  <ellipse cx="55" cy="54" rx="46" ry="14" stroke="url(#g1)" stroke-width="1.8" filter="url(#glow)" transform="rotate(-20, 55, 54)"/>
-  <text x="98" y="57" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="200" letter-spacing="6" fill="#ffffff">ORBIS</text>
+  <circle cx="55" cy="52" r="30" stroke="url(#g1)" stroke-width="2" fill="none" filter="url(#glow)"/>
+  <ellipse cx="55" cy="54" rx="46" ry="14" stroke="url(#g1)" stroke-width="1.8" fill="none" stroke-dasharray="72 72" stroke-dashoffset="0" transform="rotate(-20, 55, 54)" opacity="0.45"/>
+  <ellipse cx="55" cy="54" rx="46" ry="14" stroke="url(#g1)" stroke-width="1.8" fill="none" stroke-dasharray="72 72" stroke-dashoffset="72" transform="rotate(-20, 55, 54)" filter="url(#glow)"/>
+  <text x="100" y="58" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="22" font-weight="600" letter-spacing="5" fill="#0f172a">ORBIS</text>
 </svg>

@@ -50,11 +50,6 @@ export default function App() {
           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
         <WhyUs />
 
-        {/*
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-          CREDIBILITY — Client logos after the why-us argument.
-          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-        <ClientStrip />
 
         {/* ── Everything below is lazy-loaded ── */}
         <Suspense fallback={<SectionFallback />}>
@@ -64,6 +59,12 @@ export default function App() {
             YOUR INDUSTRY — Problem-first by sector.
             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
           <DomainShowcase />
+
+          {/*
+            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            CREDIBILITY — Client logos after the domain argument.
+            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
+          <ClientStrip />
 
           {/*
             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

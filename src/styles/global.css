@@ -60,8 +60,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--f-sans);
   font-size: 16px;
-  /* Soft Vision Pro ambient background */
-  background: var(--off);
+  background: var(--off);  /* original light Vision Pro theme */
   color: var(--l1);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

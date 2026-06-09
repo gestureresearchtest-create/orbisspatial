@@ -1,48 +1,58 @@
-import { motion } from 'framer-motion'
 import { services } from '../Hero/Hero'
 import styles from './ServicesBridge.module.css'
 
+function ServiceCard({ s }) {
+  return (
+    <div className={styles.card} style={{ '--s-color': s.color, '--s-grad': s.gradient }}>
+      <div className={styles.topBar} />
+
+      {/* Icon */}
+      <div className={styles.iconWrap} style={{ background: `color-mix(in srgb, ${s.color} 12%, transparent)` }}>
+        <s.Icon size={18} strokeWidth={1.6} style={{ color: s.color }} />
+      </div>
+
+      {/* Text */}
+      <h3 className={styles.title}>{s.title}</h3>
+      <p className={styles.sub}>{s.sub}</p>
+      <p className={styles.body}>{s.body}</p>
+
+      {/* Tags */}
+      <div className={styles.tags}>
+        {s.details.map((d, j) => (
+          <span key={j} className={styles.tag} style={{ color: s.color, borderColor: `color-mix(in srgb, ${s.color} 30%, transparent)`, background: `color-mix(in srgb, ${s.color} 8%, transparent)` }}>
+            {d}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function ServicesBridge() {
   return (
-    <div className={styles.bridge} id="services-bridge">
-      {services.map((s, i) => (
-        <motion.div
-          key={s.num}
-          className={styles.card}
-          style={{ '--s-color': s.color, '--s-grad': s.gradient }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9 + i * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          whileHover={{ y: -6, transition: { duration: 0.25 } }}
-        >
-          {/* Colour top bar */}
-          <div className={styles.topBar} />
+    <section className={`section-off ${styles.section}`} id="services-bridge">
+      <div className="container">
 
-          {/* ── Icon pin — half outside card top edge, centred ── */}
-          <div className={styles.iconPin}>
-            <s.Icon size={20} strokeWidth={1.5} style={{ color: s.color }} />
+        {/* Heading — 2-col split: left "One scan." / right italic line */}
+        <div className={styles.sectionHead}>
+          <div className={styles.headLeft}>
+            <p className="t-label section-label">What we deliver</p>
+            <h2 className={`t-lg ${styles.title}`}>One scan.</h2>
           </div>
-
-          {/* Number — top-right */}
-          <span className={styles.num}>{s.num}</span>
-
-          {/* Title */}
-          <h3 className={styles.title}>{s.title}</h3>
-
-          {/* Sub-label */}
-          <p className={styles.sub}>{s.sub}</p>
-
-          {/* Body */}
-          <p className={styles.body}>{s.body}</p>
-
-          {/* Tags */}
-          <div className={styles.tags}>
-            {s.details.map((d, j) => (
-              <span key={j} className={styles.tag}>{d}</span>
-            ))}
+          <div className={styles.headRight}>
+            <p className={`t-lg ${styles.titleAlt}`}>
+              <em className={styles.titleItalic}>Five deliverables.</em>
+            </p>
           </div>
-        </motion.div>
-      ))}
-    </div>
+        </div>
+
+        <div className={styles.grid}>
+          {services.map((s) => (
+            <ServiceCard key={s.num} s={s} />
+          ))}
+        </div>
+
+      </div>
+    </section>
   )
 }
