@@ -10,18 +10,18 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #04080F;
+  background: #04080F;  /* dark base — eliminates white haze */
 }
 
-/* ══ LAYER 1: VR background image ══ */
+/* ══ LAYER 1: Scanning mesh background image ══ */
 .bgImage {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: url('/images/hero_bg.png') center center / cover no-repeat;
-  opacity: 0.72;
-  filter: saturate(0.95) brightness(0.9) sepia(0.06);
-  transform: scale(1.25);   /* zoom room photo 25% — only this layer, nothing else moves */
+  background: url('/images/hero_bg_scan.png') center center / cover no-repeat;
+  opacity: 0.75;
+  filter: brightness(0.95) saturate(0.95);
+  transform: scale(1.04);
   transform-origin: center center;
 }
 
@@ -55,27 +55,16 @@
   100% { opacity: 0.95; transform: scale(1.04) translateY(-12px); }
 }
 
-/* ══ LAYER 4: Dark gradient overlay — light enough to show bg image ══ */
+/* ══ LAYER 4: Dark filter overlay — keeps image vivid, text readable ══ */
 .darkOverlay {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 45%, rgba(4,8,15,0.04) 0%, rgba(4,8,15,0.28) 100%),
-    linear-gradient(to bottom, rgba(4,8,15,0.30) 0%, rgba(4,8,15,0.02) 40%, rgba(4,8,15,0.50) 100%);
+  background: rgba(0, 0, 0, 0.38);
+  display: block;
 }
 
-/* ══ LAYER 4b: Subtle warm accent glows — no cyan ══ */
-.holoGlow {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 45% 30% at 10% 75%, rgba(249,115,22,0.06)  0%, transparent 65%),
-    radial-gradient(ellipse 35% 25% at 90% 20%, rgba(139,92,246,0.05)  0%, transparent 60%),
-    radial-gradient(ellipse 30% 20% at 50% 95%, rgba(236,72,153,0.04)  0%, transparent 55%);
-}
+.holoGlow { display: none; }
 
 /* ══ LAYER 5: Content ══ */
 .inner {
@@ -85,7 +74,7 @@
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 130px 32px 160px; /* 160px bottom — breathing room above pill strip */
+  padding: 130px 32px 120px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -103,7 +92,7 @@
   font-size: 0.65rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.32);
+  color: rgba(255,255,255,0.42);
   margin-bottom: 24px;
 }
 
@@ -124,25 +113,76 @@
 .headline {
   font-family: var(--f-display);
   font-size: clamp(2.4rem, 4.8vw, 5rem);
-  font-weight: 300;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  margin: 0 0 28px;           /* clear gap before tagline */
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 0 0 28px;
   color: #ffffff;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.25);
 }
 
-/* ── Tagline ── */
+/* "360°" — holographic gradient, upright (not italic) */
+.headlineItalic {
+  font-style: normal;
+  background: linear-gradient(90deg, #00B4D8, #8B5CF6, #EC4899, #F97316, #00B4D8);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holoShiftHero 5s linear infinite;
+}
+@keyframes holoShiftHero {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* ── Tagline — glass card bg + holographic border via mask ── */
 .tagline {
+  position: relative;
+  isolation: isolate;
   font-family: var(--f-sans);
-  font-size: 1.1rem;
-  font-weight: 400;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.85);    /* was 0.52 — much more readable */
-  max-width: 560px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 480px;
   margin: 0 0 48px;
   letter-spacing: 0.01em;
   text-align: center;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); /* lifts text off bg image */
+  padding: 10px 24px;
+  border-radius: 100px;
+  /* Pure glass — no border on element itself */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Holographic border via gradient + mask on pseudo-element */
+.tagline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  padding: 1.5px;
+  background: linear-gradient(90deg, #00B4D8, #8B5CF6, #EC4899, #F97316, #00B4D8);
+  background-size: 300% 100%;
+  /* Mask: show only the 1.5px border strip, not the interior */
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+  animation: holoTagBorder 4s linear infinite;
+}
+
+@keyframes holoTagBorder {
+  0%   { background-position: 0%   center; }
+  100% { background-position: 300% center; }
 }
 
 /* ── CTAs ── */
@@ -186,24 +226,28 @@
 .btnGhost {
   display: inline-flex;
   align-items: center;
-  padding: 13px 28px;
+  gap: 8px;
+  padding: 14px 32px;
   border-radius: 100px;
-  background: rgba(255,255,255,0.05);
-  color: rgba(255,255,255,0.8);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
   font-family: var(--f-sans);
-  font-size: 0.92rem;
-  font-weight: 500;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.12);
+  border: 1px solid rgba(255, 255, 255, 0.50);
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 .btnGhost:hover {
-  background: rgba(255,255,255,0.09);
-  border-color: rgba(255,255,255,0.22);
+  border-color: rgba(255, 255, 255, 0.90);
+  color: #ffffff;
   transform: translateY(-2px);
 }
+
 
 /* ── Overhanging service cards ──
    Positioned at the hero bottom, overflowing 120px into Services section.
@@ -519,72 +563,78 @@
   .dockSub { display: none; }
 }
 
-/* ══ Service pill strip — pinned at hero bottom ══ */
+/* ══ Service card strip — in flow after tagline ══ */
 .pillStrip {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
   display: flex;
   align-items: stretch;
-  background: rgba(4, 8, 20, 0.82);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  margin-top: 40px;
 }
 
+/* Individual floating glass card */
 .pillItem {
   position: relative;
+  flex: 1;
+  max-width: 340px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  flex: 1;
-  padding: 20px 12px 18px;
-  color: rgba(255, 255, 255, 0.92);
-  font-family: var(--f-sans);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
+  gap: 14px;
+  padding: 32px 36px 28px;
+  border-radius: 20px;
+  background: transparent;
   cursor: default;
-  transition: background 0.25s ease;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s ease;
   overflow: hidden;
 }
-.pillItem:last-child { border-right: none; }
-.pillItem:hover { background: rgba(255, 255, 255, 0.05); }
-.pillItem:hover .pillAccent { height: 4px; }
 
-/* Coloured gradient bar flush at top of each item */
+.pillItem:hover {
+  transform: translateY(-5px);
+}
+
+/* Coloured top accent line */
 .pillAccent {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  transition: height 0.2s ease;
-  border-radius: 0 0 2px 2px;
+  height: 2px;
+  border-radius: 18px 18px 0 0;
 }
 
-/* Icon — coloured via inline style */
 .pillIcon {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
   flex-shrink: 0;
-  filter: drop-shadow(0 0 6px currentColor);
 }
 
-.pillName { white-space: nowrap; }
+.pillName {
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  text-align: center;
+}
 
-/* Small coloured dot on right */
-.pillDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  opacity: 0.75;
+/* Dot hidden — not needed in card layout */
+.pillDot { display: none; }
+
+@media (max-width: 1024px) {
+  .pillStrip { gap: 10px; }
+  .pillItem { max-width: 200px; padding: 22px 16px 20px; }
+  .pillName { font-size: 0.82rem; }
 }
 
 @media (max-width: 768px) {

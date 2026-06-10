@@ -13,7 +13,7 @@ const comparisons = [
   {
     label: '360° Capture',
     before: 'Every direction. Every detail. The full truth of a space.',
-    image: '/images/hero_sphere.png',
+    image: '/images/img360_1.png',
     type: 'immersive',
   },
 ]

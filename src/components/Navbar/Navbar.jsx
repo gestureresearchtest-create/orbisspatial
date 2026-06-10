@@ -4,15 +4,15 @@ import { Menu, X } from 'lucide-react'
 import styles from './Navbar.module.css'
 
 const links = [
-  { label: 'Services',   href: '#services-bridge'  },  // 2nd on page
-  { label: 'Industries', href: '#domain-showcase'  },  // 5th on page
-  { label: 'Work',       href: '#case-studies'     },  // 7th on page
-  { label: 'Process',    href: '#process'          },  // 8th on page
+  { label: 'Services',   href: '#services-bridge' },
+  { label: 'Industries', href: '#domain-showcase'  },
+  { label: 'Work',       href: '#case-studies'     },
+  { label: 'Process',    href: '#process'           },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen]         = useState(false)
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 80)
@@ -28,36 +28,43 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Single unified pill — logo mark inline on the left */}
       <motion.nav
-        className={`${styles.pill} ${scrolled ? styles.scrolled : ''}`}
+        className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Studio360 logo — viewfinder mark + wordmark */}
+        {/* ── Left: Logo floating free ── */}
         <a href="#hero" className={styles.logo} onClick={e => go(e, '#hero')}>
-          <img src="/images/studio360_logo_dark.svg" alt="Studio360" className={styles.orbImg} />
+          <img
+            src="/images/studio360_logo_dark.svg"
+            alt="Studio 360°"
+            className={styles.logoImg}
+          />
         </a>
 
-        <span className={styles.divider} />
+        {/* ── Centre: Dark glass pill — links only, absolutely centred ── */}
+        <div className={styles.linksPill}>
+          <ul className={styles.links}>
+            {links.map(l => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  className={styles.link}
+                  onClick={e => go(e, l.href)}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        {/* Desktop links */}
-        <ul className={styles.links}>
-          {links.map(l => (
-            <li key={l.href}>
-              <a href={l.href} className={styles.link} onClick={e => go(e, l.href)}>
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
+        {/* ── Right: Ghost CTA + mobile burger ── */}
         <div className={styles.right}>
-          {/* CTA hidden on mobile via CSS — desktop only */}
           <a
             href="#contact"
-            className={`btn btn-holo ${styles.cta}`}
+            className={styles.cta}
             onClick={e => go(e, '#contact')}
           >
             Start a Project →
@@ -72,15 +79,15 @@ export default function Navbar() {
         </div>
       </motion.nav>
 
-      {/* Mobile drawer */}
+      {/* ── Mobile drawer ── */}
       <AnimatePresence>
         {open && (
           <motion.div
             className={styles.drawer}
-            initial={{ opacity: 0, y: -4 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
           >
             {links.map((l, i) => (
               <motion.a
@@ -90,11 +97,18 @@ export default function Navbar() {
                 onClick={e => go(e, l.href)}
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.04 }}
+                transition={{ delay: i * 0.05 }}
               >
                 {l.label}
               </motion.a>
             ))}
+            <a
+              href="#contact"
+              className={styles.drawerCta}
+              onClick={e => go(e, '#contact')}
+            >
+              Start a Project →
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

@@ -135,7 +135,7 @@ function ScannerBg() {
           ctx.beginPath()
           ctx.moveTo(c * cellW, y)
           ctx.lineTo((c + 1) * cellW, y)
-          ctx.strokeStyle = `rgba(255,255,255,${(a * 0.22).toFixed(3)})`
+          ctx.strokeStyle = `rgba(4,8,60,${(a * 0.07).toFixed(3)})`
           ctx.lineWidth = 0.5
           ctx.stroke()
         }
@@ -150,7 +150,7 @@ function ScannerBg() {
           ctx.beginPath()
           ctx.moveTo(x, r * cellH)
           ctx.lineTo(x, (r + 1) * cellH)
-          ctx.strokeStyle = `rgba(255,255,255,${(a * 0.18).toFixed(3)})`
+          ctx.strokeStyle = `rgba(4,8,60,${(a * 0.05).toFixed(3)})`
           ctx.lineWidth = 0.5
           ctx.stroke()
         }
@@ -166,7 +166,7 @@ function ScannerBg() {
           const radius = 0.8 + a * 1.4   // max ~2.2px — tiny and precise
           ctx.beginPath()
           ctx.arc(x, y, radius, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(255,255,255,${(a * 0.82).toFixed(3)})`
+          ctx.fillStyle = `rgba(0,140,200,${(a * 0.30).toFixed(3)})`
           ctx.fill()
         }
       }
@@ -174,14 +174,14 @@ function ScannerBg() {
       // ── Scan beam — white, 1px, subtle ───────────────────────────────
       const scanX = col * cellW
       const grad  = ctx.createLinearGradient(0, 0, 0, H)
-      grad.addColorStop(0,    'rgba(255,255,255,0)')
-      grad.addColorStop(0.12, 'rgba(255,255,255,0.30)')
-      grad.addColorStop(0.5,  'rgba(255,255,255,0.25)')
-      grad.addColorStop(0.88, 'rgba(255,255,255,0.20)')
-      grad.addColorStop(1,    'rgba(255,255,255,0)')
+      grad.addColorStop(0,    'rgba(0,180,216,0)')
+      grad.addColorStop(0.12, 'rgba(0,180,216,0.20)')
+      grad.addColorStop(0.5,  'rgba(0,180,216,0.16)')
+      grad.addColorStop(0.88, 'rgba(0,180,216,0.12)')
+      grad.addColorStop(1,    'rgba(0,180,216,0)')
       ctx.save()
       ctx.shadowBlur  = 6
-      ctx.shadowColor = 'rgba(255,255,255,0.45)'
+      ctx.shadowColor = 'rgba(0,180,216,0.25)'
       ctx.beginPath()
       ctx.moveTo(scanX, 0)
       ctx.lineTo(scanX, H)
@@ -270,7 +270,10 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         >
-          Your Space.<br />360° Captured.<br />Delivered in Days.
+          Welcome to Studio{' '}
+          <em className={styles.headlineItalic}>360°</em>
+          <br />
+          Experience your space, virtually.
         </motion.h1>
 
         {/* Tech tagline */}
@@ -283,54 +286,33 @@ export default function Hero() {
           India's leading 360° spatial capture studio.
         </motion.p>
 
+        {/* ── Service cards — replace CTA position ── */}
         <motion.div
-          className={styles.actions}
-          initial={{ opacity: 0, y: 10 }}
+          className={styles.pillStrip}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.75, duration: 0.6 }}
+          transition={{ delay: 0.75, duration: 0.7 }}
         >
-          <a
-            href="#tour-demo"
-            className={styles.btnPrimary}
-            onClick={e => { e.preventDefault(); document.querySelector('#tour-demo')?.scrollIntoView({ behavior: 'smooth' }) }}
-          >
-            Try a live demo ↓
-          </a>
-          <a
-            href="#contact"
-            className={styles.btnGhost}
-            onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-          >
-            Capture my space
-          </a>
+          {services.map((s) => (
+            <div
+              key={s.num}
+              className={styles.pillItem}
+              style={{ '--s-color': s.color }}
+            >
+              <span
+                className={styles.pillAccent}
+                style={{ background: 'rgba(255,255,255,0.70)' }}
+              />
+              {/* Icon container */}
+              <span className={styles.pillIcon}>
+                <s.Icon size={20} strokeWidth={1.6} style={{ color: '#ffffff' }} />
+              </span>
+              <span className={styles.pillName}>{s.shortTitle}</span>
+            </div>
+          ))}
         </motion.div>
 
       </div>
-
-      {/* ── Pill strip: 5 services pinned at hero bottom ── */}
-      <motion.div
-        className={styles.pillStrip}
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.0, duration: 0.7 }}
-      >
-        {services.map((s) => (
-          <div key={s.num} className={styles.pillItem}>
-            {/* Coloured accent bar — top of each item */}
-            <span
-              className={styles.pillAccent}
-              style={{ background: s.gradient }}
-            />
-            {/* Icon in service colour */}
-            <span className={styles.pillIcon}>
-              <s.Icon size={16} strokeWidth={1.6} style={{ color: s.color }} />
-            </span>
-            <span className={styles.pillName}>{s.shortTitle}</span>
-            {/* Small coloured dot */}
-            <span className={styles.pillDot} style={{ background: s.color }} />
-          </div>
-        ))}
-      </motion.div>
 
     </section>
   )

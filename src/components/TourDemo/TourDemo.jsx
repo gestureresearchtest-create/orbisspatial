@@ -12,7 +12,7 @@ const domains = [
     icon: Stethoscope,
     label: 'Healthcare',
     desc: 'Hospital ward · ICU · Consultation',
-    pano: '/images/pano_healthcare.png',
+    pano: '/images/img360_1.png',
     color: '#00B4D8',
     hotspots: [
       { pitch: 2,  yaw: -20,  type: 'info', text: 'Reception & Lobby — embed appointment booking or WhatsApp CTAs', cssClass: 'pnlm-custom-hotspot' },

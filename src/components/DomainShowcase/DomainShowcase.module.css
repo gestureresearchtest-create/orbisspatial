@@ -1,261 +1,255 @@
-/* =================================================================
-   DomainShowcase — Problem → Solution Split Layout
-   ================================================================= */
+/* ══════════════════════════════════════════════════════
+   DOMAIN SHOWCASE — Bento Grid
+   All 5 industry tiles visible at once.
+   Layout:  [Healthcare large] [Manufacturing] [Real Estate]
+            [Healthcare large] [Public Sector] [Showrooms ]
+   ══════════════════════════════════════════════════════ */
 
 .section {
-  position: relative;
-  background: var(--space);
-  padding: 0;
-  overflow: hidden;
+  background: var(--off);
+  padding: 100px 0 80px;
 }
 
-/* ── Main split ── */
-.split {
+/* ── Section header ── */
+.header {
+  max-width: 1400px;
+  margin: 0 auto 56px;
+  padding: 0 48px;
   display: grid;
-  grid-template-columns: 55% 45%;
-  min-height: 600px;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: end;
+  gap: 0 48px;
 }
 
-/* ── LEFT: Photo side ── */
-.photoSide {
-  position: relative;
-  overflow: hidden;
+.header .t-label {
+  grid-column: 1;
+  grid-row: 1;
+  margin-bottom: 12px;
 }
 
-.photoWrap {
-  position: absolute;
-  inset: 0;
+.title {
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--l1);
+  margin: 0;
+  grid-column: 1;
+  grid-row: 2;
 }
 
-.photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.titleItalic {
+  font-style: italic;
+  background: linear-gradient(90deg, #00B4D8, #8B5CF6, #EC4899, #F97316, #00B4D8);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: holoShift 5s linear infinite;
+}
+@keyframes holoShift {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 300% 50%; }
 }
 
-.photoOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(4, 8, 20, 0.20) 0%,
-    rgba(4, 8, 20, 0.08) 55%,
-    rgba(4, 8, 20, 0.50) 100%
-  );
-}
-
-/* Domain name badge — top-left of photo */
-.domainBadge {
-  position: absolute;
-  top: 32px;
-  left: 32px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(4, 8, 20, 0.70);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 100px;
-  padding: 10px 20px;
+.subtitle {
   font-family: var(--f-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.10em;
+  font-size: 0.9375rem;
+  color: var(--l2);
+  line-height: 1.65;
+  max-width: 420px;
+  margin: 0;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+}
+
+/* ── 5-column equal grid — full viewport width with edge margin ── */
+.bento {
+  width: 100%;
+  padding: 0 32px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 580px;
+  gap: 10px;
+}
+
+/* All tiles equal */
+.tileCol {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .bento {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 340px);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .section { padding: 64px 0 56px; }
+  .header { grid-template-columns: 1fr; padding: 0 20px; }
+  .subtitle { grid-column: 1; grid-row: 3; }
+  .bento {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, 300px);
+    gap: 8px;
+  }
+}
+.tile {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+/* Photo background */
+.tileBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+}
+.tile:hover .tileBg {
+  transform: scale(1.05);
+}
+
+/* Gradient overlay — dark at bottom, domain colour tint at top on hover */
+.tileOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(4, 8, 15, 0.92) 0%,
+      rgba(4, 8, 15, 0.60) 40%,
+      rgba(4, 8, 15, 0.20) 70%,
+      rgba(4, 8, 15, 0.05) 100%
+    );
+  transition: background 0.4s ease;
+}
+.tile:hover .tileOverlay {
+  background:
+    linear-gradient(
+      to top,
+      rgba(4, 8, 15, 0.95) 0%,
+      rgba(4, 8, 15, 0.70) 45%,
+      rgba(4, 8, 15, 0.30) 75%,
+      color-mix(in srgb, var(--tc, #00B4D8) 18%, transparent) 100%
+    );
+}
+
+/* Content wrapper — push everything to the bottom */
+.tileContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 24px 24px;
+}
+
+/* Domain badge — top left */
+.tileBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.30);
+  border-radius: 100px;
+  padding: 7px 16px 7px 12px;
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #ffffff;
+  align-self: flex-start;
 }
 
-/* Client badge — bottom-left */
-.clientBadge {
-  position: absolute;
-  bottom: 28px;
-  left: 32px;
+/* Bottom content */
+.tileBottom {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(4, 8, 20, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  border-radius: 8px;
-  padding: 10px 16px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tileHeadline {
+  font-family: var(--f-display);
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Feature pills — appear on hover */
+.tileFeatures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tileFeature {
   font-family: var(--f-sans);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.80);
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 100px;
+  border: 1px solid color-mix(in srgb, var(--tc, #00B4D8) 60%, transparent);
+  color: var(--tc, #00B4D8);
+  background: color-mix(in srgb, var(--tc, #00B4D8) 12%, transparent);
+  white-space: nowrap;
 }
 
-.clientDot {
-  width: 7px;
-  height: 7px;
+/* Client + CTA row */
+.tileMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+
+.tileClient {
+  font-family: var(--f-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tileClientDot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
 }
 
-/* ── RIGHT: Content panel ── */
-.panel {
-  background: var(--off);     /* matches the site's section-off background */
-  padding: 52px 52px 44px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  justify-content: center;
-}
-
-/* Eyebrow — uses global t-label, just needs colour + spacing */
-.eyebrow {
-  color: var(--l3);           /* same muted colour as other section eyebrows */
-  margin: 0 0 4px;
-}
-
-/* Headline — display font to match site's t-lg / t-xl heading style */
-.headline {
-  font-family: var(--f-display);
-  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
-  font-weight: 300;           /* light — same as t-lg */
-  color: var(--l1);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  margin: 0;
-}
-
-/* Challenge / Fix blocks */
-.block {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-/* Block labels use global t-label — just add icon + flex layout */
-.blockLabel {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--l3);           /* matches site's section-label muted colour */
-  margin: 0;
-}
-
-/* Body text — global t-body handles size/weight/line-height */
-.blockText {
-  color: var(--l2);
-  margin: 0;
-  padding-left: 20px;         /* indent under icon */
-}
-
-/* Stats row */
-.stats {
-  display: flex;
-  gap: 0;
-  border-top: 1px solid var(--line-light);
-  border-bottom: 1px solid var(--line-light);
-  padding: 20px 0;
-}
-
-.stat {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 0 20px;
-  border-right: 1px solid var(--line-light);
-}
-.stat:first-child { padding-left: 0; }
-.stat:last-child  { border-right: none; }
-
-/* Stat number — display font, large, matches t-stat spirit */
-.statN {
-  font-family: var(--f-display);
-  font-size: clamp(1.6rem, 2vw, 2.2rem);
-  font-weight: 250;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-/* Stat label — global t-label handles the rest */
-.statL {
-  color: var(--l3);
-}
-
-/* Footer row */
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.footerLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.tech {
-  font-family: var(--f-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
-  color: var(--l3);
-}
-
-/* Passive dots */
-.dots {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
+/* Coloured dot — decorative only */
+.tileCta {
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: var(--line-light);
-  transition: background 0.4s ease, transform 0.4s ease;
+  background: var(--tc, #00B4D8);
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
-.dotActive {
-  transform: scale(1.5);
-}
 
-/* CTA button */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 12px 24px;
-  border-radius: 100px;
-  background: var(--tc);
-  color: #ffffff;
-  font-family: var(--f-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.cta:hover { opacity: 0.88; transform: translateX(2px); }
-
-/* ── Progress bar ── */
-.progress {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-}
-
-/* ── Responsive ── */
-@media (max-width: 1024px) {
-  .split { grid-template-columns: 1fr 1fr; min-height: 500px; }
-  .panel { padding: 40px 36px; gap: 20px; }
-}
-
-@media (max-width: 768px) {
-  .split { grid-template-columns: 1fr; min-height: auto; }
-  .photoSide { height: 260px; position: relative; }
-  .photoWrap { position: absolute; }
-  .panel { padding: 32px 24px; }
-}
